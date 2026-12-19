@@ -65,17 +65,4 @@
   tick();
   setInterval(tick, 1000);
 
-  for (const button of document.querySelectorAll('[data-project]')) {
-    const dialog = document.getElementById(button.dataset.project);
-    button.addEventListener('click', () => {
-      dialog.showModal();
-      dialog.dispatchEvent(new Event('project-open'));
-    });
-    dialog.querySelector('button').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', e => {
-      if (e.target !== dialog) return;
-      const r = dialog.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-    });
-  }
 })();
