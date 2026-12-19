@@ -203,7 +203,7 @@
   const autoAllowed=()=>!reduce.matches&&!navigator.connection?.saveData&&
     !['2g','slow-2g'].includes(navigator.connection?.effectiveType);
   const seen=new WeakSet();
-  let active=null, timer=0, manual=false;
+  let active=null, timer=0, manual=false, pending=null, cover=null, displayed=null;
   const views=new Map();
   const cardShots=[...shelf.querySelectorAll('.work-demo')];
   function label(figure,on){
@@ -214,28 +214,41 @@
   }
   function stop(){
     clearTimeout(timer);
+    if(pending){
+      pending.onload=pending.onerror=null;
+      pending.removeAttribute('src');
+    }
     if(active){
-      const img=active.querySelector('img');
-      img.src=img.dataset.still;
+      if(displayed) displayed.replaceWith(cover);
       label(active,false);
     }
-    active=null;manual=false;
+    active=pending=cover=displayed=null;
+    manual=false;
   }
   function start(figure,byHand){
     if(!figure||figure===active) return;
     stop();
-    const img=figure.querySelector('img');
-    active=figure;manual=byHand;seen.add(figure);
-    img.src=img.dataset.motion;
+    const still=figure.querySelector('img');
+    const preview=still.cloneNode(false);
+    preview.removeAttribute('src');
+    preview.loading='eager';
+    active=figure; manual=byHand; pending=preview;
     label(figure,true);
-    if(!byHand) timer=setTimeout(stop,8500);
+    preview.onload=()=>{
+      if(pending!==preview||active!==figure) return;
+      if(document.hidden||figure.closest('[hidden]')||
+        (!byHand&&!autoAllowed())||!still.isConnected){stop();return;}
+      preview.onload=preview.onerror=null;
+      pending=null; cover=still; displayed=preview;
+      still.replaceWith(preview);
+      seen.add(figure);
+      if(!byHand) timer=setTimeout(stop,8500);
+    };
+    preview.onerror=()=>{if(pending===preview) stop();};
+    preview.src=still.dataset.motion;
   }
   function bind(figure){
-    const img=figure.querySelector('img'), btn=figure.querySelector('.motion-toggle');
-    img.dataset.still=img.getAttribute('src');
-    img.addEventListener('error',()=>{
-      if(active===figure&&img.getAttribute('src')===img.dataset.motion) stop();
-    });
+    const btn=figure.querySelector('.motion-toggle');
     btn.hidden=false;
     btn.addEventListener('click',()=>active===figure?stop():start(figure,true));
   }
@@ -252,6 +265,7 @@
     cardShots.forEach(f=>observer.observe(f));
   }
   reduce.addEventListener('change',()=>{if(active&&!manual&&!autoAllowed()) stop();});
+  navigator.connection?.addEventListener?.('change',()=>{if(active&&!manual&&!autoAllowed()) stop();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden) stop();});
   function choose(key,update){
     if(!filter.some(b=>b.dataset.workFilter===key)) key='all';
