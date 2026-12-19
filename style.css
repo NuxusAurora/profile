@@ -306,12 +306,14 @@ dialog p {text-align:center;color:var(--color-muted);margin:20px auto 0;font-siz
 
 /* Published project footage; text-only cards occupy no empty media slot. */
 .work-demo {margin:0;min-width:0;background:#171312;border-bottom:1px solid var(--gallery-line)}
-.work-demo video {display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#151111}
+.work-demo img {display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#151111}
 .work-demo figcaption {margin:0;padding:5px 12px;font-size:.73rem;line-height:1.45}
-.work-demo figcaption a {display:inline-flex;align-items:center;min-height:32px;color:#e2c9bb;text-decoration:underline;text-underline-offset:3px}
+.work-demo figcaption {display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e2c9bb;flex-wrap:wrap}
+.work-demo .motion-toggle {min-height:36px;padding:3px 9px;border-radius:4px;border:1px solid #78665b;background:transparent;color:#f2e5dc;font:inherit;cursor:pointer}
+.work-demo .motion-toggle:hover,.work-demo .motion-toggle:focus-visible {background:#382921}
 .is-feature .work-demo {border-right:1px solid var(--gallery-line);border-bottom:0;align-self:center}
 .work-detail-body .work-demo {margin:12px 0 18px;border-radius:10px;overflow:hidden}
-.work-detail-body .work-demo video {max-height:48dvh}
+.work-detail-body .work-demo img {max-height:48dvh}
 .work-detail-body .project-links {margin-bottom:8px}
 .work-card:not(:has(.work-demo)) .work-card-copy {min-height:195px}
 .work-card .work-open::after {content:none}
