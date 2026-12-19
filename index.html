@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081731">
+  <meta name="description" content="Nuxusaurora 的个人主页，听一段海边的旋律，转动星团，读读关于编程和音乐的随笔。">
+  <title>Nuxusaurora 的个人主页</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/dusk.webp" as="image">
+  <link rel="icon" href="assets/orbit.svg">
+  <script src="sound.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.4-4.5 3.4-7 7.5-7s7.1 2.5 7.5 7"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2.4M12 20.6V23M1 12h2.4m17.2 0H23M4.2 4.2l1.7 1.7m12.2 12.2 1.7 1.7M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H4q-1 0-1 1v5m12-6h5q1 0 1 1v5M3 15v5q0 1 1 1h5m6 0h5q1 0 1-1v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6.5V12l3.5 2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header class="site-head">
+    <div class="container mast">
+      <a class="brand" href="#home" aria-label="Nuxusaurora 首页"><img src="assets/orbit.svg" width="43" height="43" alt="">Nuxusaurora</a>
+      <nav id="navbar" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#works">作品</a>
+        <a href="#notes">随笔</a>
+        <a href="#about">关于</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-btn" id="theme" aria-label="切换到白天" title="切换到白天"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+        <button class="icon-btn" id="zen" aria-label="隐藏界面，欣赏风景" title="隐藏界面，欣赏风景"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        <button class="icon-btn" id="menu" aria-label="菜单" aria-controls="navbar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home" aria-label="首页">
+      <div class="landscape" aria-hidden="true">
+        <img src="assets/dusk.webp" fetchpriority="high" alt="">
+        <img class="day" src="assets/day.webp" fetchpriority="low" alt="">
+        <canvas id="starlight"></canvas>
+      </div>
+      <div class="container hero">
+        <div class="intro">
+          <h1 lang="en"><small>Hi, I’m</small> <span>Nuxusaurora<svg class="flourish" viewBox="0 0 260 32" aria-hidden="true"><path fill="currentColor" d="M3 21Q90 -6 242 8Q256 9 257 13Q255 16 246 15Q121 5 8 27Q0 28 3 21Z"/><path d="M45 27Q119 10 215 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><svg class="stars" viewBox="0 0 72 74" aria-hidden="true"><path fill="currentColor" d="M25 17C27 37 30 41 46 45 29 48 27 52 24 72 22 51 19 49 3 45 19 42 22 37 25 17ZM51 1C52 12 55 16 64 18 55 20 53 23 51 35 49 23 47 20 38 18 47 16 49 12 51 1Z"/></svg></span></h1>
+          <p>一名热爱编程、动画与音乐的创意开发者。</p>
+          <div class="actions">
+            <a class="action primary" href="#works">浏览作品<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="action secondary" href="#about"><svg aria-hidden="true"><use href="#person"/></svg>关于我</a>
+          </div>
+        </div>
+      </div>
+      <div class="container dock">
+        <button id="music" aria-label="播放海风来信" aria-pressed="false">
+          <span class="play"><svg viewBox="0 0 20 20"><path d="M6 4.5q0-1.4 1.3-.7l9 5.4q1.2.8 0 1.6l-9 5.4q-1.3.7-1.3-.7Z"/></svg></span>
+          <span>海风来信</span>
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <a class="down" href="#works" aria-label="向下浏览作品"><svg viewBox="0 0 24 42"><rect x="4" y="1" width="16" height="26" rx="8"/><path d="M12 7v5M6 34l6 5 6-5"/></svg></a>
+        <div class="time" title="你的本地时间"><svg aria-hidden="true"><use href="#clock"/></svg><time></time></div>
+      </div>
+    </section>
+    <section id="works" class="container part">
+      <h2>交互作品</h2>
+      <div class="projects">
+        <button class="project" data-project="cluster">
+          <canvas id="preview-stars" width="1000" height="560" aria-hidden="true"></canvas>
+          <span class="project-name">掌心星系<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          <span>拖动星群，从另一个角度看银河。</span>
+        </button>
+        <button class="project" data-project="piano">
+          <canvas id="preview-piano" width="1000" height="560" aria-hidden="true"></canvas>
+          <span class="project-name">潮汐琴键<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          <span>用八个音，弹一小段海边的旋律。</span>
+        </button>
+      </div>
+    </section>
+    <section id="notes" class="container part writing">
+      <h2>随笔</h2>
+      <div>
+        <details open>
+          <summary>给星空留一点纵深</summary>
+          <p>第一版星空里，每颗星星都跟着鼠标移动相同的距离。拖一拖，感觉像有一张透明的玻璃贴在屏幕上。</p>
+          <p>我给每颗星星添了一个远近值。远处的几乎不动，近处的多走几步。再试一次，眼前就像多了一扇开向海湾的窗。</p>
+        </details>
+        <details>
+          <summary>一首曲子，从最后一个音开始</summary>
+          <p>写《海风来信》时，最在意的是最后一个音。作为主页上循环播放的曲子，如果在结尾落得太稳，下一秒的开头就会显得很突然。</p>
+          <p>于是我把尾音拉长，让它在下一轮和弦里慢慢散开。就像海边的浪，前一层还没退干净，下一层已经来了。</p>
+        </details>
+      </div>
+    </section>
+    <section id="about" class="container part writing">
+      <h2>关于我</h2>
+      <div>
+        <h3>你好，我是 Nuxusaurora。</h3>
+        <p>我喜欢把平时留意到的小事做成网页。比如傍晚海面的一道光，耳机里反复响起的一段旋律，或是猫坐在栏杆上看风景的背影。</p>
+        <p>这里会放一些能玩的小作品，也会写下做它们时的想法。欢迎慢慢逛。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="container">
+    <span>© Nuxusaurora</span>
+    <a href="#home">回到顶部<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog id="cluster" aria-labelledby="cluster-title">
+    <div class="dialog-head"><h2 id="cluster-title">掌心星系</h2><button class="icon-btn" aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <canvas id="galaxy" width="1000" height="600" tabindex="0" aria-label="旋转星系，使用方向键或拖动"></canvas>
+    <p>拖动或使用方向键旋转星系</p>
+  </dialog>
+  <dialog id="piano" aria-labelledby="piano-title">
+    <div class="dialog-head"><h2 id="piano-title">潮汐琴键</h2><button class="icon-btn" aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="keys" aria-label="钢琴键盘"></div>
+    <p>点击琴键，或按下对应的字母键</p>
+  </dialog>
+</body>
+</html>
